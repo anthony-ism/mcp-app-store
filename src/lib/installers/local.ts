@@ -2,6 +2,7 @@ import { existsSync } from 'fs';
 import { join } from 'path';
 import type { LocalInstallStrategy, ClaudeServerConfig } from '../types.js';
 import { expandPath } from '../../utils/paths.js';
+import { exec } from '../../utils/exec.js';
 
 export function buildLocalConfig(strategy: LocalInstallStrategy, env?: string[]): ClaudeServerConfig {
   const expandedPath = expandPath(strategy.path);
@@ -57,7 +58,6 @@ export async function installLocal(
 export async function updateLocal(
   strategy: LocalInstallStrategy
 ): Promise<{ success: boolean; message: string }> {
-  // Local servers are managed by the user
   const expandedPath = expandPath(strategy.path);
 
   if (!existsSync(expandedPath)) {
@@ -67,9 +67,40 @@ export async function updateLocal(
     };
   }
 
+  // Check if this is a git repo
+  const gitDir = join(expandedPath, '.git');
+  if (existsSync(gitDir)) {
+    try {
+      // Pull latest changes
+      await exec('git pull', { cwd: expandedPath });
+
+      // Check for package.json to determine if we need to rebuild
+      const packageJson = join(expandedPath, 'package.json');
+      if (existsSync(packageJson)) {
+        await exec('npm install', { cwd: expandedPath });
+        await exec('npm run build', { cwd: expandedPath });
+        return {
+          success: true,
+          message: `Updated local server: git pull + npm install + build completed at ${expandedPath}`,
+        };
+      }
+
+      return {
+        success: true,
+        message: `Updated local server: git pull completed at ${expandedPath}`,
+      };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      return {
+        success: false,
+        message: `Failed to update local server: ${errorMessage}`,
+      };
+    }
+  }
+
   return {
     success: true,
-    message: 'Local servers are managed directly. Please update the source code and rebuild if needed.',
+    message: 'Local server is not a git repo. Please update the source code and rebuild manually.',
   };
 }
 

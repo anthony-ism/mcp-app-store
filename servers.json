@@ -6,11 +6,11 @@
       "description": "MCP server for discovering, installing, and managing other MCP servers",
       "version": "1.0.0",
       "install": {
-        "type": "git",
-        "repository": "https://github.com/anthony-ism/mcp-app-store",
-        "buildCommand": "npm install && npm run build",
+        "type": "local",
+        "path": "/Users/rizzo/workspace/personal/mcp-app-store",
         "entrypoint": "dist/index.js"
       },
+      "repository": "https://github.com/anthony-ism/mcp-app-store",
       "tools": [
         "list_servers",
         "search_servers",
@@ -35,11 +35,11 @@
       "description": "Extract structured recipes from YouTube cooking videos using Google Gemini",
       "version": "1.0.0",
       "install": {
-        "type": "git",
-        "repository": "https://github.com/anthony-ism/youtube-transcript-mcp",
-        "buildCommand": "npm install && npm run build",
+        "type": "local",
+        "path": "/Users/rizzo/workspace/personal/youtube-transcript-mcp",
         "entrypoint": "dist/index.js"
       },
+      "repository": "https://github.com/anthony-ism/youtube-transcript-mcp",
       "auth": {
         "provider": "google"
       },
