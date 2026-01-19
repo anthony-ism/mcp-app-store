@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "servers": [
+    {
+      "name": "mcp-app-store",
+      "description": "MCP server for discovering, installing, and managing other MCP servers",
+      "version": "1.0.0",
+      "install": {
+        "type": "git",
+        "repository": "https://github.com/anthony-ism/mcp-app-store",
+        "buildCommand": "npm install && npm run build",
+        "entrypoint": "dist/index.js"
+      },
+      "tools": [
+        "list_servers",
+        "search_servers",
+        "get_server_details",
+        "install_server",
+        "uninstall_server",
+        "reinstall_server",
+        "get_installed_servers",
+        "get_server_status",
+        "get_app_store_version",
+        "get_installed_versions",
+        "update_server",
+        "add_to_registry",
+        "remove_from_registry",
+        "setup_google_auth",
+        "check_auth_status"
+      ],
+      "tags": ["meta", "installer", "management"]
+    },
+    {
+      "name": "youtube-recipe-mcp",
+      "description": "Extract structured recipes from YouTube cooking videos using Google Gemini",
+      "version": "1.0.0",
+      "install": {
+        "type": "git",
+        "repository": "https://github.com/anthony-ism/youtube-transcript-mcp",
+        "buildCommand": "npm install && npm run build",
+        "entrypoint": "dist/index.js"
+      },
+      "auth": {
+        "provider": "google"
+      },
+      "tools": ["extract_recipe", "get_ingredients", "get_summary"],
+      "tags": ["cooking", "youtube", "ai", "gemini"]
+    }
+  ]
+}
